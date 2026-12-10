@@ -12,4 +12,4 @@
 .hb-type-body { font-family: var(--font-sans); font-size: var(--body); line-height: var(--body-line-height); font-weight: var(--body-weight); }
 .hb-type-body-sm { font-family: var(--font-sans); font-size: var(--body-sm); line-height: var(--body-sm-line-height); font-weight: var(--body-sm-weight); }
 .hb-type-button { font-family: var(--font-sans); font-size: var(--button); line-height: var(--button-line-height); font-weight: var(--button-weight); }
-.hb-type-label-mono { font-family: var(--font-mono); font-size: var(--label-mono); line-height: var(--label-mono-line-height); font-weight: var(--label-mono-weight); letter-spacing: var(--label-mono-tracking); text-transform: uppercase; }
+.hb-type-label-mono { font-family: var(--font-sans); font-size: var(--label-mono); line-height: var(--label-mono-line-height); font-weight: var(--label-mono-weight); letter-spacing: var(--label-mono-tracking); }

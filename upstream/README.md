@@ -5,19 +5,19 @@ halba helps teams lift checkout conversion. The look is fresh and colorful but p
 - Write short, confident headlines that promise an outcome: "Checkout, tuned for growth." Sentence case, no exclamation marks, no emoji.
 - Address the reader as "you" and the company as "we". Prefer verbs ("Spot friction early") over nouns ("Friction detection").
 - Put the number first in proof points: "99.99% uptime", never "uptime of 99.99%".
-- Status words are uppercase mono labels: LIVE, RECONCILED, 2 CONFLICTS. Colour never carries status alone.
+- Status words are short sentence-case labels in semibold sans: Live, Reconciled, 2 conflicts. Colour never carries status alone.
 - Button labels are 1–3 words and start with a verb: "Get in touch", "Explore more".
 
 ## Visual foundations
 
 - **Colour.** Page ground is `surface`; cards are `surface-raised`. `brand` (violet) is for actions and the lead data series. Use at most one big colour block per viewport from `brand-tint`, `sky-tint` (light blue), `sun` (light yellow), `sky`, `accent`, or the `ink` block, built with `Panel`. A closing call-to-action on `brand` counts as that block. The `StatTile` row and a story panel are the only exceptions. `sun` and `sky-tint` are the soft, friendly pair for hero panels and feature sections; `accent` is the warm highlight, used sparingly.
 - **Text.** Set copy in `ink`; secondary text in `ink-muted`. Text on `brand` is `on-brand`; on `accent` it is `on-accent`; on `sky` it is `on-sky`; on `sun` it is `on-sun`; on `brand-tint` and `sky-tint` it is `ink`.
-- **Type.** Below 900px wide use `display-xl-sm`, `display-lg-sm` and `stat-sm`; the `hb-display-xl` and `hb-display-lg` classes and `StatTile` switch on their own. Headlines use `display-xl`, `display-lg`, `h1`–`h3` in Plus Jakarta Sans with the negative tracking built into each style. Body uses `body`, `body-lg`, `body-sm`. Eyebrows, badges and chart legends use `label-mono`, in uppercase.
-- **Fonts.** Load both from Google Fonts: Plus Jakarta Sans 400/500/600/700 and DM Mono 400/500.
+- **Type.** Below 900px wide use `display-xl-sm`, `display-lg-sm` and `stat-sm`; the `hb-display-xl` and `hb-display-lg` classes and `StatTile` switch on their own. Headlines use `display-xl`, `display-lg`, `h1`–`h3` in DM Sans with a light negative tracking built into each style (-0.005em to -0.03em, never tighter). Body uses `body` (17/28), `body-lg` (19/30), `body-sm` (14/22); line height is 1.6 or more for reading text and the docs share it, so copy never feels crowded. Eyebrows, badges and chart legends use `label-mono`: DM Sans 13px semibold in sentence case, never uppercase (the token keeps its old name so classes and code do not break).
+- **Fonts.** Load both from Google Fonts: DM Sans 400/500/600/700 and DM Mono 400/500. DM Mono is for code, ids and amounts only. The `halba` wordmark stays Plus Jakarta Sans 700 (the one place it is still loaded).
 - **Spacing.** Build layouts from `space-1` to `space-9`. Card padding is `space-5`; gap between cards is `space-5`; gap between site sections is `space-8`.
 - **Shape.** Buttons are pills (`radius-pill`); inputs use `radius-md`; cards use `radius-lg`; stat tiles, photo panels and feature blocks use `radius-xl`.
 - **Charts.** Charts are flat and light: soft translucent fills with no outlines and no gradients. Series colours are azure (`chart-1`, the lead series and Retry), violet (`chart-2`) and `chart-3` for area fills; one anomaly or threshold per chart uses `chart-4`. For events use the status fills: `chart-success` for OK, `chart-danger` for KO, `chart-warning` for challenge, `chart-neutral` for blocked or other. Yellow appears in data only as that warning status. Lines are the only solid marks: 2px in `chart-1-line` or `chart-2-line`. Gridlines are `border` hairlines, legends are `label-mono` with a round dot, and every value is labelled directly, so colour never carries meaning alone (the soft fills are low contrast on their own).
-- **Bars.** `BarChart`: flat bars with 4px rounded corners, a 2px gap between stacked segments, no outline, each bar's value above it, four hairline gridlines and short mono labels.
+- **Bars.** `BarChart`: flat bars with 4px rounded corners, a 2px gap between stacked segments, no outline, each bar's value above it, four hairline gridlines and short sans labels.
 - **Distributions.** The weight of OK, KO and Retry (or any share of a whole) is a `PieChart`, never stacked or full-width bars: a donut with the total in the middle, a 3px gap between slices, four slices at most, and a legend row per slice with its value and percentage. A bar only shows change over time.
 - **Motion.** Motion explains, it does not decorate. Lines draw in over 900ms, cards fade up over 500ms (`ease-out`), and only status graphics loop (dotted network flow, a pulsing live node, one floating card, the `Spinner` made from the logo). These values are CSS variables in `bundle.css` (`--dur-draw`, `--dur-fade`, `--ease-out`), not tokens. Skeleton placeholders are static `surface-sunken` blocks with no shimmer. Everything stops under `prefers-reduced-motion`.
 - **Depth.** Flat by default. Dashboard cards and product mockups get `shadow-card`. Floating layers (Modal, Popover, DropdownMenu, Sheet, Toast, Tooltip) get `shadow-overlay` and a `border`. Nothing else has a shadow. No gradients.
@@ -29,7 +29,7 @@ halba helps teams lift checkout conversion. The look is fresh and colorful but p
 ## Logo and loading
 
 - The logo is an open ring with a dot at its centre. Default colours: ring `ink`, dot `brand`; one colour (`mono`) where the text colour decides, `on-brand` on a violet block. Never orange, never two unrelated colours.
-- The name is always `halba`, lowercase, Plus Jakarta Sans 700, set next to the mark as a lockup (the `Logo` component with `variant="lockup"`, 32px in headers).
+- The name is always `halba`, lowercase, Plus Jakarta Sans 700 (kept as the wordmark even though the interface uses DM Sans), set next to the mark as a lockup (the `Logo` component with `variant="lockup"`, 32px in headers).
 - Loading uses the mark: the dot first, then the ring turns around it. `Spinner` has two forms: `orbit` (continuous, for components and buttons) and `compose` (the ring closes into the mark, for full pages). The checkout uses the same animations.
 
 ## Imagery
@@ -81,7 +81,7 @@ Developer pages (guides, API reference) are deliberately plain: no photos, no il
 - **Shell**: `DocsLayout`: top bar with logo and `DocsSearch`, navigation (260px), page (720px max), "On this page" (220px). Under 1100px the right column goes; under 900px the navigation becomes a Menu.
 - **Page order** for a reference page: `DocsHeader` with `Endpoint`, Request (`CodeBlock` with language tabs), Parameters (`Table`), Response (`CodeBlock`), Errors (`Table`). The `Callout` is for what can cost the reader (live keys, one-time secrets), at most one per section.
 - **Code**: DM Mono 13px; syntax colours keep AA on the block in light and dark; examples use test keys (`sk_test_...`).
-- **Text**: body 16px/26px, `h2` 28px, `h3` 20px, sentence case; the title names the thing ("Create a payment").
+- **Text**: body 17px/28px, `h2` 28px, `h3` 20px, sentence case; the title names the thing ("Create a payment").
 - **Motion**: none, except focus. Copy feedback is a word change.
 - **Section links**: every section of a docs page has a stable id and a copyable link. Titles are `DocsHeading` (`h2`, `h3`), the id is written by the author and never derived from the title, the link shows on hover and keyboard focus (always on touch), copies the full address and says "Copied"; the "On this page" index uses the same ids. Hand-written HTML uses the `hb-sechead` classes (see DocsHeading README).
 - See the Docs page preview for the full composition.

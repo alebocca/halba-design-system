@@ -38,7 +38,8 @@ import { Button, Badge, CheckoutStory } from "@halba/design-system";
 - **HTML senza React** (pagine `pay.halba.ai`, overlay di halba.js): le classi `hb-*` e le variabili funzionano
   anche scritte a mano, per esempio `<a class="hb-btn hb-btn--primary hb-btn--md">`.
 - **Tema scuro**: `data-theme="dark"` su `<html>`. Mai valori esadecimali nel codice delle app.
-- **Font**: Plus Jakarta Sans 400/500/600/700 e DM Mono 400/500 da Google Fonts, caricati dall'app.
+- **Font**: DM Sans 400/500/600/700 e DM Mono 400/500 da Google Fonts, caricati dall'app; in più Plus Jakarta Sans 700
+  solo per la parola `halba` del logo. DM Mono resta per codice, id e importi.
 
 ## Componenti
 
@@ -71,6 +72,17 @@ e `./brand/*`. Quattro contenitori (`--hosted`, `--modal`, `--embedded`, `--comp
 (`--challenge`); il merchant imposta `--halba-primary`, `--halba-radius`, `--halba-font`, `--halba-bg`, e
 `--halba-on-primary` e `--halba-accent` si calcolano in JavaScript (codice in `upstream/checkout.md`). Gli stati e
 le lingue sono nelle anteprime `upstream/components/Checkout*/preview.html`.
+
+## Tipografia (0.10.0)
+
+Dalla 0.10.0 l'interfaccia usa DM Sans al posto di Plus Jakarta Sans:
+- **Interlinea più ampia**: `body` 17/28, `body-lg` 19/30, `body-sm` 14/22; i titoli guadagnano 2-8px (`display-xl`
+  72/80, `h1` 36/46). Nelle docs i paragrafi passano a 17/28.
+- **Titoli meno stretti**: tracking negativo tra -0.005em e -0.03em, mai di più.
+- **Etichette** (badge, legende, intestazioni di tabella, occhielli, briciole delle docs): DM Sans 13px semibold in
+  maiuscolo e minuscolo normale, non più DM Mono maiuscolo. Il token si chiama ancora `label-mono` per non rompere
+  classi e codice.
+- **Logo**: la parola `halba` resta in Plus Jakarta Sans 700 (`.hb-logo__word`): l'app deve caricarlo, solo il 700.
 
 ## Navigazione delle docs: id unici
 
@@ -127,7 +139,7 @@ Repository pubblico `alebocca/halba-design-system`, senza registro npm né token
 un tag git:
 
 ```json
-"@halba/design-system": "github:alebocca/halba-design-system#v0.9.1"
+"@halba/design-system": "github:alebocca/halba-design-system#v0.10.0"
 ```
 
 Per una nuova versione: aggiornare `version` in `package.json`, committare, `git tag vX.Y.Z`,
