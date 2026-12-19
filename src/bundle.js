@@ -975,9 +975,9 @@ import * as React from "react";
     var prog = useProgress(ref, 5400, 3400);
     var t = prog * 5;
     var payments = (p.payments && p.payments.length ? p.payments : [
-      { amount: '€29.00', risk: 'Low risk', action: 'exemption', liability: 'merchant' },
+      { amount: '€29.00', risk: 'Low risk', action: 'exemption', liability: 'vendor' },
       { amount: '€640.00', risk: 'Higher risk', action: '3ds', liability: 'issuer' },
-      { amount: '€310.00', risk: 'Medium risk', action: '3ds', liability: 'vendor' }
+      { amount: '€85.00', risk: 'Medium risk', action: 'exemption', liability: 'merchant' }
     ]).slice(0, 3);
     var wording = { exemption: p.exemptionLabel || 'Exemption', '3ds': p.threeDSLabel || '3D Secure' };
     var who = { issuer: p.issuerLabel || 'Issuer', merchant: p.merchantLabel || 'Merchant', vendor: p.vendorLabel || 'Fraud vendor guarantee' };
