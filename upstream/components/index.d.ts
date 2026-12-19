@@ -570,7 +570,7 @@ export interface RoutingStoryProps extends StoryBaseProps {
 
 export interface FraudStoryProps extends StoryBaseProps {
   className?: string;
-  /** Up to 3 payments. liability: who bears a chargeback. */
+  /** Up to 3 payments. liability: who bears a fraud chargeback. "3ds" goes with "issuer"; "exemption" goes with "merchant" or, if the fraud vendor guarantees it, "vendor". Never "vendor" with "3ds". */
   payments?: { amount: string; risk: string; action: 'exemption' | '3ds'; liability: 'issuer' | 'merchant' | 'vendor' }[];
   verdictLabel?: string;
   pspLabel?: string;
