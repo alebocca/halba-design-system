@@ -12,7 +12,7 @@ immagini) sono in [`upstream/README.md`](upstream/README.md) e nei README dei co
 
 | Percorso | Cosa |
 | --- | --- |
-| `upstream/` | Copia esatta dei file `project/` dell'artifact (versione `1795384285-08e3`, 22 novembre 2026): token, bundle, tipi, README e preview. Non modificare a mano: si sovrascrive a ogni aggiornamento. |
+| `upstream/` | Copia esatta dei file `project/` dell'artifact (versione `1797678724-3480`, 19 dicembre 2026): token, bundle, tipi, README e preview. Non modificare a mano: si sovrascrive a ogni aggiornamento. |
 | `tokens/tokens.json` | Token (copia di `upstream/tokens.json`), unica fonte. |
 | `tokens/tokens.css` | Variabili CSS, tema chiaro su `:root` e scuro su `[data-theme="dark"]`. Generato: `npm run tokens`. |
 | `tokens/typography.css` | Classi `hb-type-<stile>` (display-xl, h1, body, label-mono…). Generato. |
@@ -72,6 +72,15 @@ e `./brand/*`. Quattro contenitori (`--hosted`, `--modal`, `--embedded`, `--comp
 (`--challenge`); il merchant imposta `--halba-primary`, `--halba-radius`, `--halba-font`, `--halba-bg`, e
 `--halba-on-primary` e `--halba-accent` si calcolano in JavaScript (codice in `upstream/checkout.md`). Gli stati e
 le lingue sono nelle anteprime `upstream/components/Checkout*/preview.html`.
+
+## Visual del sito (0.11.0)
+
+Sette componenti per le sezioni del sito che prima usavano segnaposto: `SavedCardsStory`, `CostsStory`,
+`ReportsStory`, `RoutingStory`, `FraudStory` e `InStoreStory` (pannelli animati che partono quando entrano nella
+vista, ripartono in ciclo e con `prefers-reduced-motion` mostrano subito lo stato finale) e `IconTile` (icona su
+riquadro colorato per le card di solo testo). Le story hanno una variante `compact` dove serve (home) e props solo
+di testo e array, quindi funzionano come isole Astro. Nuove icone: `shield-check`, `repeat`, `activity`, `lock`,
+`key`, `git-branch`, `file-text`, `store`. Dettagli in `upstream/components/<Nome>/README.md`.
 
 ## Tipografia (0.10.0)
 
@@ -139,7 +148,7 @@ Repository pubblico `alebocca/halba-design-system`, senza registro npm né token
 un tag git:
 
 ```json
-"@halba/design-system": "github:alebocca/halba-design-system#v0.10.0"
+"@halba/design-system": "github:alebocca/halba-design-system#v0.11.0"
 ```
 
 Per una nuova versione: aggiornare `version` in `package.json`, committare, `git tag vX.Y.Z`,

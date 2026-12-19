@@ -1,6 +1,6 @@
 /* Halba Design System — generated from upstream/components/bundle.js by scripts/build-bundle.mjs. Do not edit. */
 import * as React from "react";
-/* @ds-bundle: {"format":4,"namespace":"Halba","components":[{"name":"Button"},{"name":"Badge"},{"name":"StatTile"},{"name":"MetricCard"},{"name":"Input"},{"name":"PhotoPanel"},{"name":"OverlayCard"},{"name":"CheckoutStory"},{"name":"RetryStory"},{"name":"RevenueStory"},{"name":"StatusBadge"},{"name":"Card"},{"name":"Panel"},{"name":"TextLink"},{"name":"Logo"},{"name":"Spinner"},{"name":"Modal"},{"name":"Icon"},{"name":"SegmentedControl"},{"name":"Alert"},{"name":"PieChart"},{"name":"BarChart"},{"name":"AuthLayout"},{"name":"MethodBadge"},{"name":"Endpoint"},{"name":"CodeBlock"},{"name":"Tabs"},{"name":"Table"},{"name":"Callout"},{"name":"DocsHeader"},{"name":"DocsSearch"},{"name":"DocsLayout"},{"name":"DocsHeading"},{"name":"TerminalStatus"},{"name":"TerminalFrame"},{"name":"IdleScreenUpload"},{"name":"StaffPin"},{"name":"ShareBar"},{"name":"PaymentFlow"},{"name":"Drawer"},{"name":"FilterGroup"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Halba","components":[{"name":"Button"},{"name":"Badge"},{"name":"StatTile"},{"name":"MetricCard"},{"name":"Input"},{"name":"PhotoPanel"},{"name":"OverlayCard"},{"name":"CheckoutStory"},{"name":"RetryStory"},{"name":"RevenueStory"},{"name":"SavedCardsStory"},{"name":"CostsStory"},{"name":"ReportsStory"},{"name":"RoutingStory"},{"name":"FraudStory"},{"name":"InStoreStory"},{"name":"IconTile"},{"name":"StatusBadge"},{"name":"Card"},{"name":"Panel"},{"name":"TextLink"},{"name":"Logo"},{"name":"Spinner"},{"name":"Modal"},{"name":"Icon"},{"name":"SegmentedControl"},{"name":"Alert"},{"name":"PieChart"},{"name":"BarChart"},{"name":"AuthLayout"},{"name":"MethodBadge"},{"name":"Endpoint"},{"name":"CodeBlock"},{"name":"Tabs"},{"name":"Table"},{"name":"Callout"},{"name":"DocsHeader"},{"name":"DocsSearch"},{"name":"DocsLayout"},{"name":"DocsHeading"},{"name":"TerminalStatus"},{"name":"TerminalFrame"},{"name":"IdleScreenUpload"},{"name":"StaffPin"},{"name":"ShareBar"},{"name":"PaymentFlow"},{"name":"Drawer"},{"name":"FilterGroup"}]} */
   var h = React.createElement;
 
   function cx() {
@@ -27,6 +27,15 @@ import * as React from "react";
     plug: ['M12 22v-5', 'M9 8V2', 'M15 8V2', 'M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z'],
     upload: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm17 8-5-5-5 5', 'M12 3v12'],
     image: ['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M11 9a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'],
+    'credit-card': ['M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z', 'M2 10h20'],
+    'shield-check': ['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z', 'm9 12 2 2 4-4'],
+    repeat: ['m17 2 4 4-4 4', 'M3 11v-1a4 4 0 0 1 4-4h14', 'm7 22-4-4 4-4', 'M21 13v1a4 4 0 0 1-4 4H3'],
+    activity: ['M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2'],
+    lock: ['M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z', 'M7 11V7a5 5 0 0 1 10 0v4'],
+    key: ['m21 2-9.6 9.6', 'm15.5 7.5 3 3L22 7l-3-3', 'M7.5 17.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9'],
+    'git-branch': ['M6 3v12', 'M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6', 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6', 'M18 9a9 9 0 0 1-9 9'],
+    'file-text': ['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z', 'M14 2v4a2 2 0 0 0 2 2h4', 'M10 9H8', 'M16 13H8', 'M16 17H8'],
+    store: ['M3 9l1.5-5h15L21 9', 'M3 9h18', 'M5 9v11h14V9', 'M10 20v-5h4v5'],
     play: ['M6 3l14 9-14 9z']
   };
 
@@ -731,6 +740,319 @@ import * as React from "react";
   var HTTP_TONE = { GET: 'sky', POST: 'success', PUT: 'warning', PATCH: 'warning', DELETE: 'danger' };
 
   /* HTTP method label: the word carries the meaning, the tint only groups it. */
+  /* ---------- Site stories: saved cards, costs, reports, routing, fraud, in store ---------- */
+  function rv(x) { return { opacity: x, transform: 'translateY(' + (1 - x) * 8 + 'px)' }; }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function money(minor, cur) {
+    var v = Math.abs(minor) / 100;
+    return (minor < 0 ? '-' : '') + (cur === undefined ? '€' : cur) + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function chip(children, tone) { return h('span', { className: cx('hb-story__chip', tone ? 'hb-story__chip--' + tone : '') }, children); }
+
+  /* Saved once, charged anywhere */
+  function SavedCardsStory(p) {
+    var ref = React.useRef(null);
+    var prog = useProgress(ref, 6400, 3400);
+    var t = prog * 6;
+    var compact = !!p.compact;
+    var charges = (p.charges && p.charges.length ? p.charges : [
+      { psp: 'Adyen', label: 'Month 1', amount: '€19.90' },
+      { psp: 'Stripe', label: 'Month 2', amount: '€19.90' },
+      { psp: 'Braintree', label: 'Month 3', amount: '€19.90' }
+    ]).slice(0, compact ? 2 : 3);
+    var uses = p.uses || ['One-click', 'Subscriptions', 'Instalments', 'Top-ups'];
+    var token = p.token || 'pm_4kT9…c2';
+    var agreement = p.agreement || 'Subscription up to €19.90';
+    var label = (p.merchant || 'Northwind') + ': card saved once with 3D Secure and no payment (' + (p.saveNote || '€0.00') + '), token ' + token + ', agreement "' + agreement + '", then charged on ' + charges.map(function (c) { return c.psp; }).join(', ') + ' with the agreement checked each time';
+    return h(
+      Story,
+      { rootRef: ref, tone: p.tone || 'brand', className: cx(p.className, compact ? 'hb-story--compact' : ''), eyebrow: p.eyebrow || 'Saved cards', label: label },
+      h(
+        'div',
+        { className: 'hb-story__card' },
+        h(
+          'div',
+          { className: 'hb-story__step', style: rv(seg(t, 0, 0.8)) },
+          h('span', { className: 'hb-story__glyph' }, h(Icon, { name: 'credit-card', size: 18 })),
+          h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__name' }, p.cardLabel || 'Card •••• 4248'), h('div', { className: 'hb-story__sub' }, (p.merchant || 'Northwind') + ' · ' + (p.saveNote || '€0.00, nothing charged'))),
+          h(Badge, { tone: 'success' }, p.threeDS || '3D Secure')
+        ),
+        h(
+          'div',
+          { className: 'hb-story__step', style: rv(seg(t, 1, 1.8)) },
+          h('span', { className: 'hb-story__glyph hb-story__glyph--mono' }, 'pm'),
+          h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__label' }, p.tokenLabel || 'Token'), h('div', { className: 'hb-story__mono' }, token))
+        ),
+        h(
+          'div',
+          { className: 'hb-story__step', style: rv(seg(t, 2, 2.8)) },
+          h('span', { className: 'hb-story__glyph' }, h(Icon, { name: 'shield-check', size: 18 })),
+          h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__label' }, p.agreementLabel || 'Agreement'), h('div', { className: 'hb-story__name' }, agreement))
+        ),
+        compact ? null : h('div', { className: 'hb-story__chips', style: rv(seg(t, 2.6, 3.2)) }, uses.map(function (u) { return h('span', { key: u }, chip(u)); })),
+        h(
+          'div',
+          { className: 'hb-story__list' },
+          charges.map(function (c, i) {
+            var a = 3 + i * 0.9;
+            return h(
+              'div',
+              { key: 'c' + i, className: 'hb-story__charge', style: rv(seg(t, a, a + 0.7)) },
+              h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__name' }, c.label), h('div', { className: 'hb-story__sub' }, c.psp + ' · ' + (p.checkedLabel || 'Agreement checked'))),
+              h('span', { className: 'hb-story__amount-sm' }, c.amount)
+            );
+          })
+        ),
+        compact ? null : h('div', { className: 'hb-story__note', style: rv(seg(t, 5.4, 6)) }, h(Icon, { name: 'link', size: 14 }), p.linkedLabel || 'Each charge carries the references of the first payment')
+      )
+    );
+  }
+
+  /* Where each euro of fees goes */
+  function CostsStory(p) {
+    var ref = React.useRef(null);
+    var prog = useProgress(ref, 5200, 3400);
+    var t = prog * 5;
+    var compact = !!p.compact;
+    var cur = p.currency === undefined ? '€' : p.currency;
+    var total = p.total === undefined ? 12000 : p.total;
+    var fees = p.fees && p.fees.length ? p.fees : [
+      { label: 'Interchange', amount: 60 },
+      { label: 'Scheme fee', amount: 24 },
+      { label: 'PSP markup', amount: 110 },
+      { label: '3D Secure and fraud', amount: 30 }
+    ];
+    var sum = fees.reduce(function (s, f) { return s + f.amount; }, 0);
+    var rate = total ? (sum / total) * 100 : 0;
+    var ctx = p.context || ['Adyen', 'Card', 'Online'];
+    var bp = ease(seg(t, 0.8, 2.4));
+    var shown = rate * ease(seg(t, 1.6, 3));
+    var label = (p.orderLabel || 'Order #1042') + ' ' + money(total, cur) + ': fees ' + money(sum, cur) + ' split into ' + fees.map(function (f) { return f.label.toLowerCase() + ' ' + money(f.amount, cur); }).join(', ') + '; effective rate ' + rate.toFixed(2) + '% on ' + ctx.join(', ') + (compact ? '' : '; a dispute with an evidence deadline and a payout matched to a bank movement');
+    return h(
+      Story,
+      { rootRef: ref, tone: p.tone || 'azure', className: cx(p.className, compact ? 'hb-story--compact' : ''), eyebrow: p.eyebrow || 'Costs', label: label },
+      h(
+        'div',
+        { className: 'hb-story__card' },
+        h('div', { className: 'hb-story__merchant', style: rv(seg(t, 0, 0.6)) }, h('span', { className: 'hb-story__name' }, p.orderLabel || 'Order #1042'), h('span', { className: 'hb-story__amount-sm' }, money(total, cur))),
+        h('div', { className: 'hb-story__chips', style: rv(seg(t, 0.2, 0.8)) }, ctx.map(function (c) { return h('span', { key: c }, chip(c)); })),
+        h(
+          'div',
+          { className: 'hb-story__stack', 'aria-hidden': 'true' },
+          fees.map(function (f, i) { return h('div', { key: f.label, className: 'hb-story__part hb-story__part--' + (i % 4), style: { flexGrow: f.amount * bp, flexBasis: 0 } }); })
+        ),
+        h(
+          'div',
+          { className: 'hb-story__list' },
+          fees.map(function (f, i) {
+            return h(
+              'div',
+              { key: f.label, className: 'hb-story__fee', style: rv(seg(t, 1 + i * 0.3, 1.6 + i * 0.3)) },
+              h('i', { className: 'hb-story__swatch hb-story__swatch--p' + (i % 4) }),
+              h('span', { className: 'hb-story__grow' }, f.label),
+              h('span', { className: 'hb-story__mono' }, money(f.amount, cur))
+            );
+          })
+        ),
+        h('div', { className: 'hb-story__kpi hb-story__rule', style: rv(seg(t, 1.6, 2.4)) }, h('span', { className: 'hb-story__label' }, p.rateLabel || 'Effective rate'), h('span', { className: 'hb-story__amount-sm' }, shown.toFixed(2) + '%')),
+        compact ? null : h(
+          'div',
+          { className: 'hb-story__list hb-story__rule', style: rv(seg(t, 3.2, 4)) },
+          h('div', { className: 'hb-story__charge' }, h(Icon, { name: 'clock', size: 18 }), h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__name' }, (p.dispute && p.dispute.label) || 'Dispute opened'), h('div', { className: 'hb-story__sub' }, (p.dispute && p.dispute.due) || 'Evidence due 12 Jan')), h(Badge, { tone: 'warning', icon: 'clock' }, (p.dispute && p.dispute.badge) || 'Open')),
+          h('div', { className: 'hb-story__charge' }, h(Icon, { name: 'link', size: 18 }), h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__name' }, (p.payout && p.payout.label) || 'Payout ' + money(451230, cur)), h('div', { className: 'hb-story__sub' }, (p.payout && p.payout.matched) || 'Matched to a bank movement')), h(Badge, { tone: 'success' }, (p.payout && p.payout.badge) || 'Matched'))
+        )
+      )
+    );
+  }
+
+  /* Reports, metrics and AI assistants */
+  function ReportsStory(p) {
+    var ref = React.useRef(null);
+    var prog = useProgress(ref, 7200, 3600);
+    var t = prog * 7;
+    var reports = p.reports || ['Payments', 'Operations', 'Fees'];
+    var formats = p.formats || ['CSV', 'Excel', 'JSON Lines'];
+    var rows = p.rows && p.rows.length ? p.rows : [
+      { psp: 'Adyen', method: 'Card', rate: 94.6 },
+      { psp: 'Stripe', method: 'Card', rate: 92.1 },
+      { psp: 'Adyen', method: 'Wallet', rate: 96.3 }
+    ];
+    var dims = p.dimensions || ['PSP', 'Method', 'Network', 'Country'];
+    var label = 'Three reports (' + reports.join(', ') + ') sent every morning to ' + (p.destination || 'your server') + ' as ' + formats.join(', ') + '; approval rate by ' + dims.join(', ').toLowerCase() + ': ' + rows.map(function (r) { return r.psp + ' ' + r.method + ' ' + r.rate + '%'; }).join(', ') + '; an AI assistant answers a question about payments and asks for confirmation before moving money';
+    return h(
+      Story,
+      { rootRef: ref, tone: p.tone || 'azure', className: p.className, eyebrow: p.eyebrow || 'Reports and analytics', label: label },
+      h(
+        'div',
+        { className: 'hb-story__card' },
+        h(
+          'div',
+          { className: 'hb-story__part-block', style: rv(seg(t, 0, 0.8)) },
+          h('div', { className: 'hb-story__label' }, p.reportsLabel || 'Every morning'),
+          h('div', { className: 'hb-story__files' }, reports.map(function (r, i) {
+            return h('div', { key: r, className: 'hb-story__file', style: rv(seg(t, 0.3 + i * 0.3, 0.9 + i * 0.3)) }, h(Icon, { name: 'file-text', size: 16 }), h('span', null, r));
+          })),
+          h('div', { className: 'hb-story__chips' }, formats.map(function (f) { return h('span', { key: f }, chip(f)); }), chip((p.destination || 'Your server'), 'brand'))
+        ),
+        h(
+          'div',
+          { className: 'hb-story__part-block hb-story__rule', style: rv(seg(t, 2, 2.8)) },
+          h('div', { className: 'hb-story__label' }, p.metricsLabel || 'Approval rate'),
+          rows.map(function (r, i) {
+            var w = ease(seg(t, 2.4 + i * 0.35, 3.6 + i * 0.35));
+            return h(
+              'div',
+              { key: r.psp + r.method, className: 'hb-story__rate' },
+              h('span', { className: 'hb-story__name' }, r.psp + ' · ' + r.method),
+              h('span', { className: 'hb-story__meter', 'aria-hidden': 'true' }, h('span', { className: 'hb-story__meter-fill', style: { width: (r.rate * w) + '%' } })),
+              h('span', { className: 'hb-story__mono' }, r.rate.toFixed(1) + '%')
+            );
+          }),
+          h('div', { className: 'hb-story__chips' }, dims.map(function (d) { return h('span', { key: d }, chip(d)); }))
+        ),
+        h(
+          'div',
+          { className: 'hb-story__part-block hb-story__rule' },
+          h('div', { className: 'hb-story__bubble hb-story__bubble--user', style: rv(seg(t, 4.4, 5)) }, p.question || 'Which PSP approved most cards last week?'),
+          h('div', { className: 'hb-story__bubble', style: rv(seg(t, 5, 5.6)) }, p.answer || 'Adyen, at 94.6%.'),
+          h(
+            'div',
+            { className: 'hb-story__bubble hb-story__bubble--ask', style: rv(seg(t, 5.9, 6.6)) },
+            h('div', null, p.confirmText || 'Refund €42.00 on this payment? I will wait for your confirmation.'),
+            h('div', { className: 'hb-story__actions', 'aria-hidden': 'true' }, h('span', { className: 'hb-story__btn hb-story__btn--primary' }, p.confirmLabel || 'Confirm'), h('span', { className: 'hb-story__btn' }, p.cancelLabel || 'Cancel'))
+          )
+        )
+      )
+    );
+  }
+
+  /* The right PSP for every payment */
+  function RoutingStory(p) {
+    var ref = React.useRef(null);
+    var prog = useProgress(ref, 5200, 3400);
+    var t = prog * 5;
+    var goals = p.goals || ['Lower cost', 'Fewer frauds', 'More approvals'];
+    var amount = p.amount || '€89.00';
+    var primary = p.primary || 'Adyen';
+    var backup = p.backup || 'Stripe';
+    var auth = p.auth || '3D Secure';
+    var heading = t < 1.4 ? 'Choosing the route…' : t < 3.2 ? 'Trying the next route…' : 'Payment approved';
+    var label = 'Goals: ' + goals.join(', ').toLowerCase() + '. halba picks ' + primary + ' with ' + auth + ' for ' + amount + '; ' + primary + ' has a technical error, so the payment is retried on ' + backup + ' with the ' + auth + ' result and approved';
+    return h(
+      Story,
+      { rootRef: ref, tone: p.tone || 'sun', className: p.className, eyebrow: p.eyebrow || 'Routing', label: label },
+      h(
+        'div',
+        { className: 'hb-story__card' },
+        h('div', { className: 'hb-story__head' }, heading),
+        h('div', { className: 'hb-story__chips', style: rv(seg(t, 0, 0.6)) }, goals.map(function (g) { return h('span', { key: g }, chip(g, 'brand')); })),
+        h(
+          'div',
+          { className: 'hb-story__flow' },
+          h(
+            'div',
+            { className: 'hb-story__attempt', style: rv(seg(t, 1, 1.7)) },
+            h('div', { className: 'hb-story__node' }, 'A', h('span', { className: 'hb-story__dot hb-story__dot--warning', 'aria-hidden': 'true' }, h(Icon, { name: 'alert', size: 12 }))),
+            h('div', null, h('div', { className: 'hb-story__name' }, primary + ' · ' + auth), h(Badge, { tone: 'warning' }, p.errorLabel || 'Technical error'))
+          ),
+          h('div', { className: 'hb-story__link', style: { transform: 'scaleY(' + seg(t, 2, 2.4) + ')' } }),
+          h(
+            'div',
+            { className: 'hb-story__attempt', style: rv(seg(t, 2.3, 3)) },
+            h('div', { className: 'hb-story__node' }, 'B', h('span', { className: 'hb-story__dot hb-story__dot--success', 'aria-hidden': 'true' }, h(Icon, { name: 'check', size: 12 }))),
+            h('div', null, h('div', { className: 'hb-story__name' }, backup), h(Badge, { tone: 'success' }, p.approvedLabel || 'Approved'))
+          )
+        ),
+        h('div', { className: 'hb-story__note', style: rv(seg(t, 3.2, 3.9)) }, h(Icon, { name: 'repeat', size: 14 }), p.carryLabel || ('Carried over the ' + auth + ' result')),
+        h('div', { className: 'hb-story__note', style: rv(seg(t, 4, 4.6)) }, h(Icon, { name: 'activity', size: 14 }), p.learnLabel || 'Learns from your live traffic')
+      )
+    );
+  }
+
+  /* Ask for 3DS only when it pays off */
+  function FraudStory(p) {
+    var ref = React.useRef(null);
+    var prog = useProgress(ref, 5400, 3400);
+    var t = prog * 5;
+    var payments = (p.payments && p.payments.length ? p.payments : [
+      { amount: '€29.00', risk: 'Low risk', action: 'exemption', liability: 'merchant' },
+      { amount: '€640.00', risk: 'Higher risk', action: '3ds', liability: 'issuer' },
+      { amount: '€310.00', risk: 'Medium risk', action: '3ds', liability: 'vendor' }
+    ]).slice(0, 3);
+    var wording = { exemption: p.exemptionLabel || 'Exemption', '3ds': p.threeDSLabel || '3D Secure' };
+    var who = { issuer: p.issuerLabel || 'Issuer', merchant: p.merchantLabel || 'Merchant', vendor: p.vendorLabel || 'Fraud vendor guarantee' };
+    var label = 'The fraud verdict arrives before the PSP and decides between an exemption and 3D Secure; each payment shows who bears a chargeback: ' + payments.map(function (x) { return x.amount + ', ' + x.risk.toLowerCase() + ', ' + wording[x.action] + ', ' + who[x.liability]; }).join('; ');
+    return h(
+      Story,
+      { rootRef: ref, tone: p.tone || 'brand', className: p.className, eyebrow: p.eyebrow || 'Fraud and authentication', label: label },
+      h(
+        'div',
+        { className: 'hb-story__card' },
+        h('div', { className: 'hb-story__order', style: rv(seg(t, 0, 0.6)) }, h('span', { className: 'hb-story__chip hb-story__chip--brand' }, '1 · ' + (p.verdictLabel || 'Fraud verdict')), h(Icon, { name: 'chevron-right', size: 14 }), h('span', { className: 'hb-story__chip' }, '2 · ' + (p.pspLabel || 'PSP'))),
+        h(
+          'div',
+          { className: 'hb-story__list' },
+          payments.map(function (x, i) {
+            var a = 0.8 + i * 1.2;
+            var ex = x.action === 'exemption';
+            return h(
+              'div',
+              { key: 'p' + i, className: 'hb-story__verdict', style: rv(seg(t, a, a + 0.8)) },
+              h('div', { className: 'hb-story__merchant' }, h('span', { className: 'hb-story__amount-sm' }, x.amount), h(Badge, { tone: ex ? 'success' : 'brand', icon: ex ? 'check' : 'shield-check' }, wording[x.action])),
+              h('div', { className: 'hb-story__sub' }, x.risk),
+              h('div', { className: 'hb-story__liab' }, h('span', { className: 'hb-story__label' }, p.liabilityLabel || 'Chargeback borne by'), h('span', { className: 'hb-story__name' }, who[x.liability]))
+            );
+          })
+        )
+      )
+    );
+  }
+
+  /* Your stores on the same API */
+  function InStoreStory(p) {
+    var ref = React.useRef(null);
+    var prog = useProgress(ref, 6000, 3400);
+    var t = prog * 6;
+    var merchant = p.merchant || 'Northwind';
+    var amount = p.amount || '€48.00';
+    var terminals = p.terminals || ['Adyen', 'Stripe'];
+    var methods = p.methods || ['Card', 'QR'];
+    var paid = t >= 3;
+    var label = 'The till starts a ' + amount + ' payment on a ' + terminals.join(' or ') + ' terminal; the halba app on the terminal shows the ' + merchant + ' waiting screen, accepts ' + methods.join(' and ').toLowerCase() + ', prints the receipt; the in-store payment appears next to the online ones';
+    return h(
+      Story,
+      { rootRef: ref, tone: p.tone || 'sun', className: p.className, eyebrow: p.eyebrow || 'In store', label: label },
+      h(
+        'div',
+        { className: 'hb-story__card' },
+        h('div', { className: 'hb-story__merchant', style: rv(seg(t, 0, 0.6)) }, h('span', { className: 'hb-story__name' }, p.tillLabel || 'Till'), h('span', { className: 'hb-story__amount-sm' }, amount)),
+        h('div', { className: 'hb-story__chips', style: rv(seg(t, 0.2, 0.8)) }, terminals.map(function (x, i) { return h('span', { key: x }, chip(x + ' terminal', i === 0 ? 'brand' : '')); })),
+        h(
+          'div',
+          { className: 'hb-story__terminal', style: rv(seg(t, 0.8, 1.6)) },
+          h('div', { className: cx('hb-story__screen', paid ? 'hb-story__screen--ok' : '') },
+            paid ? h(Icon, { name: 'check', size: 28, strokeWidth: 2.5 }) : h('span', { className: 'hb-story__screen-logo' }, merchant),
+            h('span', { className: 'hb-story__screen-text' }, paid ? (p.approvedLabel || 'Approved') : (t >= 1.8 ? amount : (p.waitingLabel || 'Waiting for payment')))
+          ),
+          h('div', { className: 'hb-story__methods' }, methods.map(function (m) { return h('span', { key: m }, chip(m)); }))
+        ),
+        h('div', { className: 'hb-story__receipt', style: { height: 56 * ease(seg(t, 3.4, 4.4)), opacity: seg(t, 3.4, 3.8) }, 'aria-hidden': 'true' }, h('span', null, merchant), h('span', null, amount)),
+        h(
+          'div',
+          { className: 'hb-story__list hb-story__rule', style: rv(seg(t, 4.6, 5.4)) },
+          h('div', { className: 'hb-story__charge' }, h(Icon, { name: 'store', size: 18 }), h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__name' }, p.storeLabel || 'In store'), h('div', { className: 'hb-story__sub' }, terminals[0] + ' terminal')), h('span', { className: 'hb-story__amount-sm' }, amount)),
+          h('div', { className: 'hb-story__charge' }, h(Icon, { name: 'credit-card', size: 18 }), h('div', { className: 'hb-story__grow' }, h('div', { className: 'hb-story__name' }, p.onlineLabel || 'Online'), h('div', { className: 'hb-story__sub' }, p.onlineSub || 'Same API')), h('span', { className: 'hb-story__amount-sm' }, p.onlineAmount || '€89.00'))
+        )
+      )
+    );
+  }
+
+  /* Static icon on a tinted tile, for feature cards */
+  function IconTile(p) {
+    var tone = p.tone || 'brand';
+    return h('span', { className: cx('hb-icontile', 'hb-icontile--' + tone, p.className), style: p.size ? { width: p.size, height: p.size } : undefined }, h(Icon, { name: p.name, size: p.iconSize || 22 }));
+  }
+
   function MethodBadge(p) {
     var m = String(p.method || 'GET').toUpperCase();
     return h('span', { className: cx('hb-method', 'hb-method--' + (HTTP_TONE[m] || 'sky'), p.className) }, m);
@@ -1128,4 +1450,4 @@ import * as React from "react";
         showClear ? h('button', { type: 'button', className: 'hb-filter__clear', onClick: p.onClear }, p.clearLabel || 'Clear') : null));
   }
 
-  export { Button, Badge, StatTile, MetricCard, Input, PhotoPanel, OverlayCard, CheckoutStory, RetryStory, RevenueStory, StatusBadge, Card, Panel, TextLink, Logo, Spinner, Modal, Icon, SegmentedControl, Alert, PieChart, BarChart, AuthLayout, MethodBadge, Endpoint, CodeBlock, Tabs, Table, Callout, DocsHeader, DocsSearch, DocsLayout, DocsHeading, TerminalStatus, TerminalFrame, IdleScreenUpload, StaffPin, ShareBar, PaymentFlow, Drawer, FilterGroup };
+  export { Button, Badge, StatTile, MetricCard, Input, PhotoPanel, OverlayCard, CheckoutStory, RetryStory, RevenueStory, SavedCardsStory, CostsStory, ReportsStory, RoutingStory, FraudStory, InStoreStory, IconTile, StatusBadge, Card, Panel, TextLink, Logo, Spinner, Modal, Icon, SegmentedControl, Alert, PieChart, BarChart, AuthLayout, MethodBadge, Endpoint, CodeBlock, Tabs, Table, Callout, DocsHeader, DocsSearch, DocsLayout, DocsHeading, TerminalStatus, TerminalFrame, IdleScreenUpload, StaffPin, ShareBar, PaymentFlow, Drawer, FilterGroup };

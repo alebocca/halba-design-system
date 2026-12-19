@@ -1,0 +1,15 @@
+<!-- @dsCard group="Stories" height=160 subtitle="Static icon on a tinted tile for feature cards" -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
+<div id="root"></div>
+<script>
+  var H = window.Halba, e = React.createElement;
+  var names = ['shield-check', 'copy', 'activity', 'lock', 'key', 'git-branch'];
+  var tones = ['brand', 'sun', 'azure', 'neutral', 'brand', 'sun'];
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    e('div', { className: 'row' }, names.map(function (n, i) { return e(H.IconTile, { key: n, name: n, tone: tones[i] }); }))
+  );
+</script>

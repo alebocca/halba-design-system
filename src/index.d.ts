@@ -226,9 +226,10 @@ export interface ModalProps {
 
 export interface IconProps {
   className?: string;
-  name: 'check' | 'x' | 'alert' | 'clock' | 'undo' | 'info' | 'circle-check' | 'circle-x' | 'search' | 'copy' | 'menu' | 'chevron-right' | 'chevron-down' | 'link' | 'wifi' | 'wifi-off' | 'plug' | 'upload' | 'image' | 'play';
+  name: 'check' | 'x' | 'alert' | 'clock' | 'undo' | 'info' | 'circle-check' | 'circle-x' | 'search' | 'copy' | 'menu' | 'chevron-right' | 'chevron-down' | 'link' | 'wifi' | 'wifi-off' | 'plug' | 'upload' | 'image' | 'play' | 'credit-card' | 'shield-check' | 'repeat' | 'activity' | 'lock' | 'key' | 'git-branch' | 'file-text' | 'store';
   /** Default 20. */
   size?: number;
+  strokeWidth?: number;
 }
 
 export interface SegmentedControlProps {
@@ -509,6 +510,135 @@ export interface FilterGroupProps {
 }
 export declare function FilterGroup(props: FilterGroupProps): React.ReactElement | null;
 
+export interface SavedCardsStoryProps extends StoryBaseProps {
+  className?: string;
+  /** Compact version for the home page: no use cases, two charges. */
+  compact?: boolean;
+  /** Merchant shown under the card. Default "Northwind". */
+  merchant?: string;
+  /** Saved card, masked. Default "Card •••• 4248". */
+  cardLabel?: string;
+  /** What was charged when saving. Default "€0.00, nothing charged". */
+  saveNote?: string;
+  /** Badge next to the card. Default "3D Secure". */
+  threeDS?: string;
+  /** Token shown as an example. Default "pm_4kT9…c2". */
+  token?: string;
+  tokenLabel?: string;
+  /** Agreement checked before each charge. Default "Subscription up to €19.90". */
+  agreement?: string;
+  agreementLabel?: string;
+  /** Use cases as chips. Default One-click, Subscriptions, Instalments, Top-ups. */
+  uses?: string[];
+  /** Up to 3 later charges, each on its own PSP. */
+  charges?: { psp: string; label: string; amount: string }[];
+  /** Line under each charge. Default "Agreement checked". */
+  checkedLabel?: string;
+  /** Closing note (full version only). */
+  linkedLabel?: string;
+}
+
+export interface CostsStoryProps extends StoryBaseProps {
+  className?: string;
+  /** Compact version for the home page: order, fees and rate only. */
+  compact?: boolean;
+  orderLabel?: string;
+  /** Order total in minor units. Default 12000. */
+  total?: number;
+  /** Currency symbol. Default "€". */
+  currency?: string;
+  /** Fee lines in minor units, up to 4. The effective rate is computed from them. */
+  fees?: { label: string; amount: number }[];
+  /** PSP, method and channel chips. Default Adyen, Card, Online. */
+  context?: string[];
+  rateLabel?: string;
+  /** Dispute row (full version). */
+  dispute?: { label?: string; due?: string; badge?: string };
+  /** Payout row (full version). */
+  payout?: { label?: string; matched?: string; badge?: string };
+}
+
+export interface ReportsStoryProps extends StoryBaseProps {
+  className?: string;
+  /** Report names. Default Payments, Operations, Fees. */
+  reports?: string[];
+  /** File formats. Default CSV, Excel, JSON Lines. */
+  formats?: string[];
+  /** Where the reports go. Default "Your server". */
+  destination?: string;
+  reportsLabel?: string;
+  metricsLabel?: string;
+  /** Approval rates, 0 to 100. */
+  rows?: { psp: string; method: string; rate: number }[];
+  /** Dimension chips. Default PSP, Method, Network, Country. */
+  dimensions?: string[];
+  /** AI assistant exchange. */
+  question?: string;
+  answer?: string;
+  confirmText?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+}
+
+export interface RoutingStoryProps extends StoryBaseProps {
+  className?: string;
+  /** Merchant goals as chips. Default Lower cost, Fewer frauds, More approvals. */
+  goals?: string[];
+  amount?: string;
+  /** PSP chosen first, with a technical error. Default "Adyen". */
+  primary?: string;
+  /** PSP the payment is retried on. Default "Stripe". */
+  backup?: string;
+  /** Authentication chosen. Default "3D Secure". */
+  auth?: string;
+  errorLabel?: string;
+  approvedLabel?: string;
+  carryLabel?: string;
+  learnLabel?: string;
+}
+
+export interface FraudStoryProps extends StoryBaseProps {
+  className?: string;
+  /** Up to 3 payments. liability: who bears a chargeback. */
+  payments?: { amount: string; risk: string; action: 'exemption' | '3ds'; liability: 'issuer' | 'merchant' | 'vendor' }[];
+  verdictLabel?: string;
+  pspLabel?: string;
+  liabilityLabel?: string;
+  exemptionLabel?: string;
+  threeDSLabel?: string;
+  issuerLabel?: string;
+  merchantLabel?: string;
+  vendorLabel?: string;
+}
+
+export interface InStoreStoryProps extends StoryBaseProps {
+  className?: string;
+  merchant?: string;
+  amount?: string;
+  /** Terminal providers. The first one is used. Default Adyen, Stripe. */
+  terminals?: string[];
+  /** Accepted methods. Default Card, QR. */
+  methods?: string[];
+  tillLabel?: string;
+  waitingLabel?: string;
+  approvedLabel?: string;
+  storeLabel?: string;
+  onlineLabel?: string;
+  onlineSub?: string;
+  onlineAmount?: string;
+}
+
+export interface IconTileProps {
+  className?: string;
+  /** Icon name from Icon. */
+  name: string;
+  /** Tile colour. Default "brand". */
+  tone?: 'brand' | 'sun' | 'azure' | 'neutral';
+  /** Tile size in px. Default 48. */
+  size?: number;
+  iconSize?: number;
+}
+
 export declare function Button(props: ButtonProps): React.ReactElement | null;
 export declare function Badge(props: BadgeProps): React.ReactElement | null;
 export declare function StatTile(props: StatTileProps): React.ReactElement | null;
@@ -519,6 +649,13 @@ export declare function OverlayCard(props: OverlayCardProps): React.ReactElement
 export declare function CheckoutStory(props: CheckoutStoryProps): React.ReactElement | null;
 export declare function RetryStory(props: RetryStoryProps): React.ReactElement | null;
 export declare function RevenueStory(props: RevenueStoryProps): React.ReactElement | null;
+export declare function SavedCardsStory(props: SavedCardsStoryProps): React.ReactElement | null;
+export declare function CostsStory(props: CostsStoryProps): React.ReactElement | null;
+export declare function ReportsStory(props: ReportsStoryProps): React.ReactElement | null;
+export declare function RoutingStory(props: RoutingStoryProps): React.ReactElement | null;
+export declare function FraudStory(props: FraudStoryProps): React.ReactElement | null;
+export declare function InStoreStory(props: InStoreStoryProps): React.ReactElement | null;
+export declare function IconTile(props: IconTileProps): React.ReactElement | null;
 export declare function StatusBadge(props: StatusBadgeProps): React.ReactElement | null;
 export declare function Card(props: CardProps): React.ReactElement | null;
 export declare function Panel(props: PanelProps): React.ReactElement | null;
