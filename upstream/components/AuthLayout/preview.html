@@ -15,7 +15,7 @@
   function Page() {
     var s = React.useState('login'), mode = s[0], setMode = s[1], login = mode === 'login';
     function swap(ev) { ev.preventDefault(); setMode(login ? 'signup' : 'login'); }
-    var aside = e(H.PhotoPanel, { network: true, alt: '' },
+    var aside = e(H.PhotoPanel, { network: true, networkLabels: [], alt: '' },
       e(H.OverlayCard, { title: 'Payment rescued', value: '+$89.00', tone: 'success', float: true, top: 48, left: 40 }),
       e(H.OverlayCard, { title: 'Backup route approved', value: 'Retry 2 of 2', tone: 'sun', bottom: 120, right: 40 }),
       e(H.OverlayCard, { title: 'Challenge sent', value: '3DS', tone: 'warning', bottom: 48, left: 56 }));

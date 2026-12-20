@@ -115,6 +115,14 @@ Transactional emails: verify email, reset password, magic link, and workspace in
 - One email, one action. Say how long the link lasts and what to do if it was not requested. No marketing, no tracking on auth links, nothing essential in an image.
 - The `EmailTemplates` preview shows every email in light and dark.
 
+## Invoice (Odoo)
+
+The halba invoice made by Odoo, with the little that the free plan allows: the PDF (model Light, light table, Open Sans, `brand` and `ink-muted`, the lockup on white, legal data as yellow placeholders until the company exists) and the email that sends it, in Italian, English and German, with three payment reminders.
+
+- `invoice.md` has the Odoo constraints, the choices and why (font measured against DM Sans, contrast checked on white), the page hierarchy, the settings card with the exact values and HTML, the email anatomy, the variables to verify, and the check to run on the first real PDF.
+- Files: `invoice/odoo-settings.json`, `invoice/odoo/` (tagline, company details, footer), `invoice/email/` (bodies and subjects), `brand/halba-invoice-logo.png`.
+- The `InvoiceDocument` preview is a simulation; the reference is a real PDF from Odoo.
+
 ## Outside the React app
 
 - **Consuming from code.** `bundle.js` is a classic script that sets `window.Halba` and reads `window.React`; it has no `import` or `export`. A frontend that installs this system as a package needs a small ES-module build around it (or loads the script and reads `window.Halba`). The CSS (`tokens.css`, `bundle.css`) works as it is.

@@ -1,0 +1,32 @@
+{
+  "note": "Values for Odoo: Settings, Companies, Configure Document Layout. Hex values only here, because Odoo asks for them.",
+  "layout": "Light",
+  "table_design": "light",
+  "font": "Open Sans",
+  "primary_color": {
+    "hex": "#5b47e0",
+    "token": "brand"
+  },
+  "secondary_color": {
+    "hex": "#5c5c66",
+    "token": "ink-muted"
+  },
+  "logo": {
+    "file": "brand/halba-invoice-logo.png",
+    "format": "PNG, RGB, opaque white background",
+    "pixels": "1374 x 480",
+    "size_kb": 32,
+    "variant": "lockup (mark + halba) on white"
+  },
+  "company_tagline_html": "invoice/odoo/slogan.html",
+  "footer_html": "invoice/odoo/footer.html",
+  "company_details_html": "invoice/odoo/company-details.html",
+  "payment_qr": "No until the IBAN is entered on the company bank account; then Yes",
+  "paper": {
+    "format": "A4",
+    "margin_top_mm": 52,
+    "margin_bottom_mm": 32,
+    "dpi": 90,
+    "note": "fixed by Odoo, not changed"
+  }
+}
