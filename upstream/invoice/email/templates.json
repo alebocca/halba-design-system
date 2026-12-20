@@ -1,0 +1,73 @@
+{
+  "note": "Bodies for the Odoo mail templates (model account.move). Paste each file in the Code view of the body, in the matching language (Settings, Technical, Email Templates, translate with the globe icon). Light theme, tables, inline styles only.",
+  "variables_from_brief": [
+    "object.partner_id.name",
+    "object.name",
+    "object.ref",
+    "object.invoice_date_due",
+    "format_amount(object.amount_total, object.currency_id)",
+    "object.payment_state",
+    "object.company_id.name"
+  ],
+  "to_verify_in_odoo": [
+    "format_date(object.invoice_date_due)",
+    "format_amount(object.amount_residual, object.currency_id)",
+    "object.payment_state == 'partial' / 'paid' / 'in_payment'"
+  ],
+  "templates": {
+    "it": {
+      "send": {
+        "file": "it/invoice-send.html",
+        "subject": "Fattura {{ object.name }} da halba"
+      },
+      "reminder-1": {
+        "file": "it/reminder-1.html",
+        "subject": "Promemoria: fattura {{ object.name }}"
+      },
+      "reminder-2": {
+        "file": "it/reminder-2.html",
+        "subject": "Secondo promemoria: fattura {{ object.name }}"
+      },
+      "reminder-3": {
+        "file": "it/reminder-3.html",
+        "subject": "Ultimo promemoria: fattura {{ object.name }}"
+      }
+    },
+    "en": {
+      "send": {
+        "file": "en/invoice-send.html",
+        "subject": "Invoice {{ object.name }} from halba"
+      },
+      "reminder-1": {
+        "file": "en/reminder-1.html",
+        "subject": "Reminder: invoice {{ object.name }}"
+      },
+      "reminder-2": {
+        "file": "en/reminder-2.html",
+        "subject": "Second reminder: invoice {{ object.name }}"
+      },
+      "reminder-3": {
+        "file": "en/reminder-3.html",
+        "subject": "Last reminder: invoice {{ object.name }}"
+      }
+    },
+    "de": {
+      "send": {
+        "file": "de/invoice-send.html",
+        "subject": "Rechnung {{ object.name }} von halba"
+      },
+      "reminder-1": {
+        "file": "de/reminder-1.html",
+        "subject": "Erinnerung: Rechnung {{ object.name }}"
+      },
+      "reminder-2": {
+        "file": "de/reminder-2.html",
+        "subject": "Zweite Erinnerung: Rechnung {{ object.name }}"
+      },
+      "reminder-3": {
+        "file": "de/reminder-3.html",
+        "subject": "Letzte Erinnerung: Rechnung {{ object.name }}"
+      }
+    }
+  }
+}

@@ -58,8 +58,10 @@ export interface PhotoPanelProps {
   alt?: string;
   /** Minimum height in px. Default 420. */
   height?: number;
-  /** Draws the decorative animated network of dotted lines and nodes. */
+  /** Draws the animated map of one order's story: dotted lines, points, and a label after each point. */
   network?: boolean;
+  /** Labels of the six points, in order from start to end. Default: Account takeover, Order placed, Fraud prevention, Payment, Policy protect, Dispute management. Pass [] for unlabelled decorative dots. */
+  networkLabels?: string[];
   /** OverlayCard elements placed over the photo. */
   children?: React.ReactNode;
 }

@@ -202,17 +202,31 @@ import * as React from "react";
     );
   }
 
-  function Network() {
-    var nodes = [[60, 80], [180, 140], [320, 90], [340, 250], [120, 300], [250, 330]];
-    var links = [[0, 1], [1, 2], [1, 3], [1, 4], [3, 5]];
+  var NET_NODES = [[9, 10], [30, 27], [12, 46], [32, 63], [12, 80], [30, 88]];
+  var NET_LINKS = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]];
+  var NET_LABELS = ['Account takeover', 'Order placed', 'Fraud prevention', 'Payment', 'Policy protect', 'Dispute management'];
+
+  /* The story of one order as a map of points. Each label sits right after its dot. */
+  function Network(p) {
+    var labels = p.labels === undefined ? NET_LABELS : p.labels;
+    var named = labels.length > 0;
     return h(
-      'svg',
-      { className: 'hb-net', viewBox: '0 0 400 400', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' },
-      links.map(function (l, i) {
-        return h('line', { key: 'l' + i, className: 'hb-net__line', x1: nodes[l[0]][0], y1: nodes[l[0]][1], x2: nodes[l[1]][0], y2: nodes[l[1]][1] });
-      }),
-      nodes.map(function (n, i) {
-        return h('circle', { key: 'n' + i, className: cx('hb-net__node', i === 1 ? 'hb-net__node--live' : ''), cx: n[0], cy: n[1], r: i === 1 ? 9 : 6 });
+      'div',
+      Object.assign({ className: 'hb-net' }, named ? { role: 'img', 'aria-label': 'Order journey, start to end: ' + labels.join(', ') } : { 'aria-hidden': 'true' }),
+      h(
+        'svg',
+        { className: 'hb-net__lines', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+        NET_LINKS.map(function (l, i) {
+          return h('line', { key: 'l' + i, className: 'hb-net__line', x1: NET_NODES[l[0]][0], y1: NET_NODES[l[0]][1], x2: NET_NODES[l[1]][0], y2: NET_NODES[l[1]][1] });
+        })
+      ),
+      NET_NODES.map(function (n, i) {
+        return h(
+          'span',
+          { key: 'n' + i, className: cx('hb-net__pt', i === 2 ? 'hb-net__pt--live' : ''), style: { left: n[0] + '%', top: n[1] + '%' } },
+          h('i', { className: 'hb-net__node' }),
+          named && labels[i] ? h('span', { className: 'hb-net__label' }, labels[i]) : null
+        );
       })
     );
   }
@@ -225,7 +239,7 @@ import * as React from "react";
         style: p.height ? { minHeight: p.height } : undefined
       },
       p.image ? h('img', { className: 'hb-photo__img', src: p.image, alt: p.alt || '' }) : h('span', { className: 'hb-photo__slot' }, 'Stock photo'),
-      p.network ? h(Network) : null,
+      p.network ? h(Network, { labels: p.networkLabels }) : null,
       p.children
     );
   }

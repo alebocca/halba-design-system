@@ -12,7 +12,7 @@ immagini) sono in [`upstream/README.md`](upstream/README.md) e nei README dei co
 
 | Percorso | Cosa |
 | --- | --- |
-| `upstream/` | Copia esatta dei file `project/` dell'artifact (versione `1797693406-0a24`, 19 dicembre 2026): token, bundle, tipi, README e preview. Non modificare a mano: si sovrascrive a ogni aggiornamento. |
+| `upstream/` | Copia esatta dei file `project/` dell'artifact (versione `1797787840-2bac`, 20 dicembre 2026): token, bundle, tipi, README e preview. Non modificare a mano: si sovrascrive a ogni aggiornamento. |
 | `tokens/tokens.json` | Token (copia di `upstream/tokens.json`), unica fonte. |
 | `tokens/tokens.css` | Variabili CSS, tema chiaro su `:root` e scuro su `[data-theme="dark"]`. Generato: `npm run tokens`. |
 | `tokens/typography.css` | Classi `hb-type-<stile>` (display-xl, h1, body, label-mono…). Generato. |
@@ -21,7 +21,8 @@ immagini) sono in [`upstream/README.md`](upstream/README.md) e nei README dei co
 | `src/index.d.ts` | Tipi (da `upstream/components/index.d.ts`, più `className`). Generato. |
 | `tailwind/preset.js` | Preset Tailwind 3 che collega le variabili shadcn ai token. |
 | `checkout/` | Pagina di pagamento in HTML e CSS senza React (copia di `upstream/checkout/`): `halba-checkout.css`, font Inter facoltativi, sprite delle icone. Regole in [`upstream/checkout.md`](upstream/checkout.md). |
-| `brand/` | Marchio (`halba-mark*.svg`), favicon e icone app (copia di `upstream/brand/`). |
+| `brand/` | Marchio (`halba-mark*.svg`), favicon, icone app e logo per la fattura (`halba-invoice-logo.png`, lockup su bianco) (copia di `upstream/brand/`). |
+| `upstream/invoice.md`, `upstream/invoice/` | Fattura halba in Odoo: guida, impostazioni del layout (`odoo-settings.json`), testi HTML di testata e piè di pagina, email di invio e promemoria in italiano, inglese e tedesco. Si applicano in Odoo, non nelle app. |
 | `catalog/` | Catalogo di token, componenti e storie: `npm run catalog` (porta 4400). |
 
 ## Uso
