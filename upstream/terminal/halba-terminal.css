@@ -132,6 +132,15 @@
 .ht-mark--img img { display: block; width: auto; height: auto; max-width: 96px; max-height: 32px; }
 .ht-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 40px; padding: 0 10px; border: 2px dashed var(--ht-border-strong); border-radius: 8px; font: 700 16px/20px var(--ht-font); letter-spacing: 0.02em; color: var(--ht-ink); background: #fff; }
 .ht-sect { margin: 8px 24px 0; padding: 0; font: 500 18px/24px var(--ht-font); color: var(--ht-muted); }
+
+/* Method with modes (Klarna): second step after the method tile. The mark appears once, in the head of the step. */
+.ht-modehead { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; }
+.ht-modehead .ht-btn--text { min-height: 56px; padding: 0 8px; width: auto; flex: none; }
+.ht-tile--mode { justify-content: space-between; text-align: left; min-height: 80px; padding: 10px 16px; font-size: 22px; line-height: 28px; }
+.ht-methods--scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 2px; }
+.ht-tile--mode > span:first-child { min-width: 0; flex: 1; }
+.ht-tile--mode .ht-detail { flex: none; max-width: 40%; padding: 0; background: none; border-radius: 0; white-space: nowrap; text-align: right; font: 600 20px/26px var(--ht-font); font-variant-numeric: tabular-nums; color: var(--ht-ink); }
+.ht-tile--mode .ht-chev { width: 28px; height: 28px; flex: none; color: var(--ht-muted); }
 .ht-methods { display: flex; flex-direction: column; gap: 8px; padding: 0 24px; }
 .ht-illu { display: flex; align-items: center; justify-content: center; width: 200px; height: 128px; border-radius: 20px; background: var(--ht-sunken); }
 .ht-card-art { position: relative; width: 136px; height: 88px; border-radius: 12px; background: var(--ht-ink); }
