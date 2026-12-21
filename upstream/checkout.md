@@ -104,6 +104,23 @@ Halba sends the methods already ordered; render them in that order. With 5 or fe
 
 Card: when the card form opens, show `.halba-brands` with the card schemes enabled for the online channel by the connected PSPs, from the workspace data. See Card schemes below and `checkout-criteria.md`.
 
+## Methods with several modes (Klarna)
+
+A method that offers several ways to pay (Klarna: pay now, pay later, in instalments) is **one row**, with its logo once. The modes are not rows of the list and carry no logo.
+
+- **Data.** halba groups them: each method in the list has an optional `modes` array, in display order, each `{ id, name, hint, detail }` (`detail` is the amount or plan, for example "3 × €16.63"; `disabled` for a mode not available for this amount, with a `hint` that says why). A method with no `modes`, or with one, looks and works as before. The names are the method's own words, in the page language; the example in the preview is data, not Klarna's terms.
+- **Closed row.** The usual row. Its hint lists the modes in one line ("Pay now, later or in instalments"), so the payer knows there is a choice before opening it.
+- **Open row.** Inside `.halba-method__panel-inner`, a `fieldset.halba-modes` with a `legend.halba-modes__legend` ("How do you want to pay?") and one `.halba-mode` per mode: a radio (`.halba-mode__input`) with its label (`.halba-mode__label`: radio mark, name, hint, `.halba-mode__detail` on the right). Then the usual redirect note.
+- **The first available mode is checked** when the page is built, so the Pay button is never blocked by the choice. A mode the payer picks is kept while the row stays selected. Switching to another method and back keeps it.
+- **Two levels, one name each.** Method radios share `name="…-method"`, modes share `name="…-<method>-mode"`. Never put modes in the method group. The Pay button label does not change; the chosen mode is sent with the method (`method=klarna`, `mode=pay_later`).
+- **Order and counts.** The mode never counts as a method: the "first four, then More payment methods" rule counts rows. Modes are never hidden behind a second toggle; with more than four, the list scrolls with the panel.
+- **After a decline** the row gets `.halba-pill--danger` as before and its modes stay as chosen; a suggested method that has modes opens with the first available mode checked.
+- **Narrow screens.** Under 400px the detail moves under the text (the label wraps); nothing is cut. German and Italian are longer: rows grow in height, never in font size.
+- **Accessibility.** The panel is a `role="group"` labelled by the method; the modes are a real `fieldset`/`legend` and radios, so a screen reader says "Klarna, How do you want to pay?, Pay now, 1 of 3". Focus ring 3px accent as the rest. Disabled modes use `disabled`, not only a lower opacity. In forced colours the checked mode gets a `Highlight` outline.
+- **Brand.** Whether Klarna's rules allow a mode to be shown without its logo is **not checked** (same open point as the Klarna button above): the method logo is on the row that holds the modes.
+
+Preview: `CheckoutMethodModes` (before and now; English, Italian, German with long text; light, dark and 375 px).
+
 ## States
 
 Initial (nothing selected, button disabled, hint), redirect method (note only, button active), card (form open), loading, validation error, declined with suggestion, 3-D Secure window (500×640 over the page, full screen under 520px), success with a 5 s countdown, and the pages: link expired, payment not found, payments unavailable. Previews show each one, in English, Italian and German.

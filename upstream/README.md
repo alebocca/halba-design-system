@@ -123,6 +123,10 @@ The halba invoice made by Odoo, with the little that the free plan allows: the P
 - Files: `invoice/odoo-settings.json`, `invoice/odoo/` (tagline, company details, footer), `invoice/email/` (bodies and subjects), `brand/halba-invoice-logo.png`.
 - The `InvoiceDocument` preview is a simulation; the reference is a real PDF from Odoo.
 
+## Methods with several modes
+
+One row per method, the logo once; the modes (Klarna: pay now, later, in instalments) are a radio group inside the panel, with no logo. Terminal: the method tile once, then a second step with the modes. Rules in `checkout.md` and `terminal.md`, previews `CheckoutMethodModes` and `TerminalMethodModes`.
+
 ## Outside the React app
 
 - **Consuming from code.** `bundle.js` is a classic script that sets `window.Halba` and reads `window.React`; it has no `import` or `export`. A frontend that installs this system as a package needs a small ES-module build around it (or loads the script and reads `window.Halba`). The CSS (`tokens.css`, `bundle.css`) works as it is.

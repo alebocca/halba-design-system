@@ -464,6 +464,32 @@
 .halba-method__logo--tile .halba-tile__img[src$=".svg"] { width: 64px; height: 24px; }
 .halba-method__logo--tile .halba-tile__img { display: block; width: auto; height: auto; max-width: 64px; max-height: 24px; }
 @media (forced-colors: active) { .halba-method__logo--tile { border-color: CanvasText; } }
+
+/* Method with modes (Klarna: pay now, pay later, instalments). One row for the method, the logo once; the panel holds a
+   radio group of modes with no logo. Markup, inside .halba-method__panel-inner:
+   <fieldset class="halba-modes"><legend class="halba-modes__legend">How do you want to pay?</legend>
+     <div class="halba-mode"><input class="halba-mode__input" type="radio" name="m-klarna-mode" id="m-klarna-now" value="pay_now" checked>
+       <label class="halba-mode__label" for="m-klarna-now"><span class="halba-mode__radio" aria-hidden="true"></span>
+         <span class="halba-mode__text"><span class="halba-mode__name">Pay now</span><span class="halba-mode__hint">Debit from your bank account</span></span>
+         <span class="halba-mode__detail">€49.90</span></label></div> … </fieldset> */
+.halba-modes { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px; }
+.halba-modes__legend { padding: 0; margin-bottom: 8px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.halba-mode { position: relative; }
+.halba-mode__input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; }
+.halba-mode__label { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; cursor: pointer; background: var(--hc-surface); border: 1.5px solid var(--hc-border); border-radius: var(--hc-radius-sm); transition: border-color 0.15s ease-out; }
+.halba-mode__label:hover { border-color: var(--hc-border-strong); }
+.halba-mode__radio { flex: none; width: 20px; height: 20px; border: 2px solid var(--hc-border-strong); border-radius: 50%; background: var(--hc-surface); }
+.halba-mode__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.halba-mode__name { font-size: 15px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.halba-mode__hint { font-size: 14px; line-height: 20px; color: var(--hc-muted); overflow-wrap: anywhere; }
+.halba-mode__detail { flex: none; max-width: 40%; text-align: right; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.halba-mode__input:checked + .halba-mode__label { border-color: var(--hc-accent); box-shadow: inset 0 0 0 1px var(--hc-accent); }
+.halba-mode__input:checked + .halba-mode__label .halba-mode__radio { border-color: var(--hc-accent); background: var(--hc-accent); box-shadow: inset 0 0 0 3px var(--hc-surface); }
+.halba-mode__input:focus-visible + .halba-mode__label { outline: 3px solid var(--hc-accent); outline-offset: 2px; }
+.halba-mode__input:disabled + .halba-mode__label { cursor: not-allowed; opacity: 0.6; }
+@media (max-width: 400px) { .halba-mode__label { flex-wrap: wrap; } .halba-mode__detail { max-width: none; margin-left: 32px; text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .halba-mode__label { transition: none; } }
+@media (forced-colors: active) { .halba-mode__input:checked + .halba-mode__label { outline: 2px solid Highlight; } }
 .halba-mark { display: block; height: 24px; width: auto; max-width: 88px; object-fit: contain; }
 .halba-mark--on-dark { display: none; }
 .halba-checkout[data-halba-theme="dark"] .halba-mark--on-light { display: none; }

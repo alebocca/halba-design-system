@@ -146,6 +146,7 @@ A header with back and "Step n of 7"; under it a step bar. The accent colour fil
 - The till calls the API; the terminal receives it (push or poll of 2 s) and the screen changes in 240 ms: the white sheet rises from the bottom over the idle content, which dims to 60 %.
 - Header: merchant name (20 sp, one line, ellipsis) and halba mark 28 dp; under it the order reference ("Order 1042", 18 sp, `muted`) and the amount at 52 sp. The amount shrinks down to 36 sp to fit, never wraps, never truncates.
 - **Method choice**, only if the till did not choose: "Card" tile (88 dp, accent border) and, under "Or pay with a QR code", the QR methods enabled for the merchant in a 2-column grid. Marks are the official ones from `checkout/methods/`, without a frame of their own, because the method tile already has one: 112 × 48 dp box, the artwork scaled to fit 96 × 32 dp (`ht-mark--img`). A method whose artwork needs its colour behind it keeps that fill and no border: black for TWINT (`ht-mark--dark`), pink for Klarna (`--pink`), yellow for iDEAL | Wero (`--yellow`), as `methods.json` says. White-tile marks sit directly on the tile in the light theme; in the dark theme (`.ht--dark`) they get a white fill so black artwork stays readable. Differs from checkout, where the mark has a 1px frame. Methods without a file yet show a labelled placeholder.
+- **Method with several modes (Klarna).** Its tile is in the grid once. A tap opens a second step on the same sheet: the head stays, then the method mark once (`ht-mark--img`, with its fill, 112 × 48 dp) on the left and "Back" (text button, 56 dp) on the right, then the question ("How do you want to pay?", `modes_q`) and one tile per mode (`ht-tile--mode`: name 22 sp bold, hint 18 sp `muted`, detail 20 sp semibold on the right, no logo, 80 dp high, never a radio). One tap on a mode starts E; there is no confirm step. "Back" returns to the method choice, "Cancel" is still at the bottom. With more modes than fit, the list scrolls and "Cancel" stays in place; German at font scale 1.3 grows the tiles, never the type. If the till chose the method, the mode step still comes before E, unless the till sent the mode too. Preview: `TerminalMethodModes`.
 - If the till chose a method: go straight to D or E, with no choice screen.
 - "Cancel" (text button, 56 dp) is always at the bottom; it asks nothing and returns to idle with F "canceled".
 
@@ -331,6 +332,7 @@ German text is on average 25 % longer than English. All containers grow in heigh
 | `m_card_sub` | Tap, insert or swipe | Avvicina, inserisci o striscia | Auflegen, einstecken oder durchziehen |
 | `or_qr` | Or pay with a QR code | Oppure paga con un codice QR | Oder mit QR-Code bezahlen |
 | `cancel` | Cancel | Annulla | Abbrechen |
+| `modes_q` | How do you want to pay? | Come vuoi pagare? | Wie möchten Sie bezahlen? |
 
 **Card**
 
