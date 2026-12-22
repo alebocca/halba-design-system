@@ -1,0 +1,38 @@
+# Controlli a ogni pull request e push su main. Il pacchetto non ha un passo di build: i frontend lo prendono dal tag
+# git così com'è. Qui si controlla che i file generati siano allineati alle fonti e che il catalogo si costruisca.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # tokens.css, bundle.js, components.css e index.d.ts nascono da tokens.json e upstream/: se npm run sync li
+      # cambia, qualcuno li ha modificati a mano o ha dimenticato di rigenerarli
+      - name: File generati allineati alle fonti
+        run: |
+          npm run sync
+          git diff --exit-code || { echo "::error::file generati non allineati: lancia npm run sync e committa"; exit 1; }
+      - name: Il pacchetto si importa
+        run: |
+          node -e "import('./src/index.js').then(m => { const n = Object.keys(m).length; if (n < 40) throw new Error('pochi componenti, ' + n); console.log(n + ' export'); })"
+      - name: Build del catalogo
+        run: npm run build:catalog
