@@ -7,3 +7,4 @@ Provide `options` (`{ value, label }`), the current `value`, `onChange` and an a
 - When it switches a panel, pass `panelId` and give that panel `role="tabpanel"`, an `id` matching it, and `aria-labelledby` set to `<id>-<value>`.
 - Use `raised` by default; use `brand` only when the control is the one colour accent on the screen.
 - Use it for Log in | Sign up and for Test | Live. The selected option stays flat, with a `border` hairline instead of a shadow.
+- Without `id` each control gets ids of its own; set `id` whenever a panel refers to `<id>-<value>`.

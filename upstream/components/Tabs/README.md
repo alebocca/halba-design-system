@@ -4,3 +4,4 @@ Set `options`, `value`, `onChange` and `label`. Give the tab panel `role="tabpan
 
 - `SegmentedControl` is the pill style for settings and views in the app; Tabs is for reading content.
 - Labels are one or two words. At most five tabs; on narrow screens the row scrolls.
+- Without `id` each Tabs gets ids of its own; set `id` whenever a panel refers to `<id>-<value>`.

@@ -155,8 +155,15 @@ import * as React from "react";
     );
   }
 
+  /* Fallback id, different for every instance: two components without an `id` on one page never share it.
+     A hook, so call it before any early return, even when the caller passes an `id`. */
+  function useUid(prefix) {
+    return prefix + '-' + React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  }
+
   function Input(p) {
-    var id = p.id || p.name || 'hb-input';
+    var uid = useUid('hb-input');
+    var id = p.id || p.name || uid;
     var describedBy = p.error ? id + '-error' : p.hint ? id + '-hint' : undefined;
     return h(
       'div',
@@ -313,7 +320,8 @@ import * as React from "react";
     var open = p.open === undefined ? true : p.open;
     var ref = React.useRef(null);
     var onClose = p.onClose;
-    var titleId = (p.id || 'hb-modal') + '-title';
+    var uid = useUid('hb-modal');
+    var titleId = (p.id || uid) + '-title';
     React.useEffect(function () {
       if (!open || p.contained) return;
       var prev = document.activeElement;
@@ -504,7 +512,8 @@ import * as React from "react";
   function SegmentedControl(p) {
     var opts = p.options || [];
     var ref = React.useRef(null);
-    var base = p.id || 'hb-seg';
+    var uid = useUid('hb-seg');
+    var base = p.id || uid;
     function go(i) {
       var k = (i + opts.length) % opts.length;
       if (!opts[k]) return;
@@ -1153,7 +1162,8 @@ import * as React from "react";
 
   /* Content tabs, underline style. SegmentedControl is the pill style for settings. */
   function Tabs(p) {
-    var opts = p.options || [], id = p.id || 'tabs';
+    var uid = useUid('hb-tabs');
+    var opts = p.options || [], id = p.id || uid;
     function onKey(e) {
       var i = opts.map(function (o) { return o.value; }).indexOf(p.value), n = opts.length, to = null;
       if (e.key === 'ArrowRight') to = (i + 1) % n; else if (e.key === 'ArrowLeft') to = (i - 1 + n) % n;
@@ -1218,10 +1228,10 @@ import * as React from "react";
   /* Docs shell: top bar, section navigation, page, on this page. Static; below 900px the navigation folds into a menu. */
   function DocsLayout(p) {
     var nav = p.nav || [], toc = p.toc || [];
-    var uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
+    var uid = useUid('docsnav');
     /* The navigation is drawn twice (menu under 900px, column above), so each copy gets its own ids. */
     function navList(where) { return nav.map(function (g, gi) {
-      var tid = 'docsnav-' + uid + '-' + where + '-' + gi;
+      var tid = uid + '-' + where + '-' + gi;
       return h('div', { key: gi, className: 'hb-docsnav__group' },
         h('p', { className: 'hb-docsnav__title', id: tid }, g.title),
         h('ul', { 'aria-labelledby': tid }, g.items.map(function (it, i) {
@@ -1302,15 +1312,16 @@ import * as React from "react";
 
   /* Idle screen of the terminals: one for the workspace, replaceable per store. Validation errors come from the page. */
   function IdleScreenUpload(p) {
+    var titleId = useUid('idleup');
     var gs = React.useState(false), guides = gs[0], setGuides = gs[1];
     var file = p.file, errs = p.errors || [], d = p.distribution;
     var store = p.scope === 'store';
     var scopeText = store ? (p.storeName || 'This store') + (p.usesWorkspace ? ' uses the workspace idle screen.' : ' has its own idle screen.') : 'Shown on every terminal of the workspace unless a store has its own.';
     var media = file && file.src ? (file.kind === 'video' ? h('video', { src: file.src, muted: true, loop: true, autoPlay: true, playsInline: true, className: 'hb-idleup__media', 'aria-hidden': 'true' }) : h('img', { src: file.src, alt: '', className: 'hb-idleup__media' }))
       : file ? h('div', { className: 'hb-idleup__ph' }, file.kind === 'video' ? 'Video' : 'Image') : h('div', { className: 'hb-idleup__ph hb-idleup__ph--default' }, h(Logo, { variant: 'mark', tone: 'mono', size: 48 }), h('span', null, 'halba'));
-    return h('section', { className: cx('hb-idleup', p.className), 'aria-labelledby': 'idleup-t' },
+    return h('section', { className: cx('hb-idleup', p.className), 'aria-labelledby': titleId },
       h('div', { className: 'hb-idleup__head' },
-        h('div', null, h('h3', { id: 'idleup-t', className: 'hb-idleup__title' }, 'Idle screen'), h('p', { className: 'hb-idleup__scope' }, scopeText)),
+        h('div', null, h('h3', { id: titleId, className: 'hb-idleup__title' }, 'Idle screen'), h('p', { className: 'hb-idleup__scope' }, scopeText)),
         store && !p.usesWorkspace ? h(Button, { variant: 'secondary', size: 'sm', onClick: p.onUseWorkspace }, 'Use the workspace screen') : null),
       h('div', { className: 'hb-idleup__grid' },
         h('div', { className: 'hb-idleup__preview' },
@@ -1332,6 +1343,7 @@ import * as React from "react";
 
   /* Staff PIN of a store: set or change, never shown again after saving. */
   function StaffPin(p) {
+    var uid = useUid('pinset');
     var st = React.useState(false), editing = st[0], setEditing = st[1];
     var a = React.useState(''), pin = a[0], setPin = a[1];
     var b = React.useState(''), conf = b[0], setConf = b[1];
@@ -1345,9 +1357,9 @@ import * as React from "react";
       setErr(''); setEditing(false); setPin(''); setConf('');
       if (p.onSave) p.onSave(pin);
     }
-    return h('section', { className: cx('hb-pinset', p.className), 'aria-labelledby': 'pinset-t' },
+    return h('section', { className: cx('hb-pinset', p.className), 'aria-labelledby': uid + '-title' },
       h('div', { className: 'hb-pinset__head' },
-        h('div', null, h('h3', { id: 'pinset-t', className: 'hb-idleup__title' }, 'Staff PIN'), h('p', { className: 'hb-idleup__scope' }, (p.storeName ? p.storeName + ': ' : '') + 'opens the hidden staff menu on the terminals.')),
+        h('div', null, h('h3', { id: uid + '-title', className: 'hb-idleup__title' }, 'Staff PIN'), h('p', { className: 'hb-idleup__scope' }, (p.storeName ? p.storeName + ': ' : '') + 'opens the hidden staff menu on the terminals.')),
         p.isSet ? h(Badge, { tone: 'success', icon: 'check' }, 'PIN set') : h(Badge, { tone: 'warning' }, 'Not set')),
       !editing ? h('div', { className: 'hb-pinset__row' },
         h('span', { className: 'hb-pinset__mask', 'aria-hidden': 'true' }, p.isSet ? '••••••' : '—'),
@@ -1356,8 +1368,8 @@ import * as React from "react";
       !editing && !p.isSet ? h(Alert, { tone: 'warning' }, 'Until a PIN is set, nobody can open the staff menu on this store’s terminals.') : null,
       !editing && p.saved ? h(Alert, { tone: 'success' }, 'PIN saved. It reaches the terminals of this store within a minute. It cannot be shown again.') : null,
       editing ? h('form', { className: 'hb-pinset__form', onSubmit: save, noValidate: true },
-        h(Input, { label: 'New PIN', id: 'pin-new', type: 'password', value: pin, onChange: function (ev) { setPin(digits(ev.target.value)); }, hint: '6 digits.' }),
-        h(Input, { label: 'Confirm PIN', id: 'pin-conf', type: 'password', value: conf, onChange: function (ev) { setConf(digits(ev.target.value)); }, error: err || undefined }),
+        h(Input, { label: 'New PIN', id: uid + '-new', type: 'password', value: pin, onChange: function (ev) { setPin(digits(ev.target.value)); }, hint: '6 digits.' }),
+        h(Input, { label: 'Confirm PIN', id: uid + '-confirm', type: 'password', value: conf, onChange: function (ev) { setConf(digits(ev.target.value)); }, error: err || undefined }),
         h('div', { className: 'hb-pinset__actions' }, h(Button, { type: 'submit' }, 'Save PIN'), h(Button, { variant: 'ghost', onClick: function () { setEditing(false); setErr(''); setPin(''); setConf(''); } }, 'Cancel'))) : null);
   }
 
@@ -1406,6 +1418,7 @@ import * as React from "react";
   /* Panel that slides in from the right over the page, for detail that would crowd the main view. */
   function Drawer(p) {
     var open = p.open !== false;
+    var uid = useUid('hb-drawer');
     React.useEffect(function () {
       if (!open || !p.onClose) return;
       function key(e) { if (e.key === 'Escape') p.onClose(); }
@@ -1413,7 +1426,7 @@ import * as React from "react";
       return function () { document.removeEventListener('keydown', key); };
     }, [open, p.onClose]);
     if (!open) return null;
-    var tid = (p.id || 'drawer') + '-title';
+    var tid = (p.id || uid) + '-title';
     return h('div', { className: cx('hb-drawer', p.contained ? 'hb-drawer--contained' : '', p.className) },
       h('div', { className: 'hb-drawer__scrim', onClick: p.onClose }),
       h('aside', { className: 'hb-drawer__panel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': tid },

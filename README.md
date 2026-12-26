@@ -12,7 +12,7 @@ immagini) sono in [`upstream/README.md`](upstream/README.md) e nei README dei co
 
 | Percorso | Cosa |
 | --- | --- |
-| `upstream/` | Copia esatta dei file `project/` dell'artifact (versione `1797851827-ca4d`, 21 dicembre 2026): token, bundle, tipi, README e preview. Non modificare a mano: si sovrascrive a ogni aggiornamento. |
+| `upstream/` | Copia esatta dei file `project/` dell'artifact (versione `1798279353-8d06`, 26 dicembre 2026): token, bundle, tipi, README e preview. Non modificare a mano: si sovrascrive a ogni aggiornamento. |
 | `tokens/tokens.json` | Token (copia di `upstream/tokens.json`), unica fonte. |
 | `tokens/tokens.css` | Variabili CSS, tema chiaro su `:root` e scuro su `[data-theme="dark"]`. Generato: `npm run tokens`. |
 | `tokens/typography.css` | Classi `hb-type-<stile>` (display-xl, h1, body, label-mono…). Generato. |
@@ -94,7 +94,15 @@ Dalla 0.10.0 l'interfaccia usa DM Sans al posto di Plus Jakarta Sans:
   classi e codice.
 - **Logo**: la parola `halba` resta in Plus Jakarta Sans 700 (`.hb-logo__word`): l'app deve caricarlo, solo il 700.
 
-## Navigazione delle docs: id unici
+## Id unici
+
+Dalla 0.13.1 i componenti senza `id` hanno un identificativo diverso per ogni istanza, da `React.useId()`: Input,
+Modal, SegmentedControl, Tabs, Drawer, IdleScreenUpload e StaffPin. Prima due Input senza `id` né `name` avevano lo
+stesso, quindi un clic sull'etichetta portava al primo campo. `id` esplicito e `name` valgono come prima; due campi con lo stesso
+`name` nella stessa pagina (due moduli) vogliono un `id` ciascuno. Il controllo è in `test/ids.test.mjs` (`npm test`).
+
+### Navigazione delle docs
+
 
 DocsLayout disegna la navigazione due volte (menu sotto i 900px, colonna sopra; se ne vede una sola). Dalla 0.9.1
 ogni copia ha i suoi id, ricavati da `React.useId()` (per esempio `docsnav-r0-menu-0` e `docsnav-r0-full-0`), quindi
@@ -149,9 +157,9 @@ Repository pubblico `alebocca/halba-design-system`, senza registro npm né token
 un tag git:
 
 ```json
-"@halba/design-system": "github:alebocca/halba-design-system#v0.13.0"
+"@halba/design-system": "github:alebocca/halba-design-system#v0.13.1"
 ```
 
-Per una nuova versione: aggiornare `version` in `package.json`, committare, `git tag vX.Y.Z`,
+Per una nuova versione: `npm test`, aggiornare `version` in `package.json`, committare, `git tag vX.Y.Z`,
 `git push --follow-tags`, poi cambiare il tag nei frontend e rifare `npm install`. Il pacchetto non ha passo di
 build (moduli ES e CSS), quindi l'installazione da git funziona così com'è.
