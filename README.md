@@ -98,11 +98,11 @@ Dalla 0.10.0 l'interfaccia usa DM Sans al posto di Plus Jakarta Sans:
 
 Dalla 0.13.1 i componenti senza `id` hanno un identificativo diverso per ogni istanza, da `React.useId()`: Input,
 Modal, SegmentedControl, Tabs, Drawer, IdleScreenUpload e StaffPin. Prima due Input senza `id` né `name` avevano lo
-stesso, quindi un clic sull'etichetta portava al primo campo. `id` esplicito e `name` valgono come prima; due campi con lo stesso
-`name` nella stessa pagina (due moduli) vogliono un `id` ciascuno. Il controllo è in `test/ids.test.mjs` (`npm test`).
+stesso, quindi un clic sull'etichetta portava al primo campo. `id` esplicito e `name` valgono come prima; due campi con
+lo stesso `name` nella stessa pagina (due moduli) vogliono un `id` ciascuno. Il controllo è in `test/ids.test.mjs`
+(`npm test`).
 
 ### Navigazione delle docs
-
 
 DocsLayout disegna la navigazione due volte (menu sotto i 900px, colonna sopra; se ne vede una sola). Dalla 0.9.1
 ogni copia ha i suoi id, ricavati da `React.useId()` (per esempio `docsnav-r0-menu-0` e `docsnav-r0-full-0`), quindi
