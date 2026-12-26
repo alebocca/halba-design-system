@@ -34,5 +34,7 @@ jobs:
       - name: Il pacchetto si importa
         run: |
           node -e "import('./src/index.js').then(m => { const n = Object.keys(m).length; if (n < 40) throw new Error('pochi componenti, ' + n); console.log(n + ' export'); })"
+      - name: Test
+        run: npm test
       - name: Build del catalogo
         run: npm run build:catalog
